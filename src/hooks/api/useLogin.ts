@@ -2,6 +2,7 @@ import { axiosInstance } from "@/lib/axios";
 import type { LoginSchema } from "@/schemas/auth";
 import { useAuth } from "@/stores/useAuth";
 import { useMutation } from "@tanstack/react-query";
+import toast from "react-hot-toast";
 import { useNavigate } from "react-router";
 
 function useLogin() {
@@ -23,12 +24,12 @@ function useLogin() {
                 userToken: response.data["user-token"],
             });
 
-            alert("Login success!");
+            toast.success("Login success!");
 
             navigate("/");
         },
         onError: () => {
-            alert("Login failed!");
+            toast.error("Login failed!");
         },
     });
 }

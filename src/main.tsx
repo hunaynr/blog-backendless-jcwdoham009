@@ -12,6 +12,8 @@ import { authLoader } from "./loaders/authLoader";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import BlogDetail from "./pages/BlogDetail";
 import RootLayout from "./layouts/RootLayout";
+import CreateBlog from "./pages/CreateBlog";
+import toast, { Toaster } from "react-hot-toast";
 
 const router = createBrowserRouter([
     {
@@ -42,6 +44,11 @@ const router = createBrowserRouter([
                 path: "/blogs/:objectId",
                 element: <BlogDetail />,
             },
+            {
+                path: "/write",
+                element: <CreateBlog />,
+                loader: authLoader,
+            },
         ],
     },
 ]);
@@ -53,5 +60,7 @@ createRoot(document.getElementById("root")!).render(
         <QueryClientProvider client={queryClient}>
             <RouterProvider router={router} />
         </QueryClientProvider>
+
+        <Toaster />
     </StrictMode>,
 );
